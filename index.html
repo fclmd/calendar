@@ -63,6 +63,8 @@ iframe{display:block;border:0;width:100%;height:100%}
     document.body.appendChild(f);
   }
 }
+// 直したらすぐ反映されるように（iPhoneが古い入口ページを使い回さない）
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 </script>
 </body>
 </html>
